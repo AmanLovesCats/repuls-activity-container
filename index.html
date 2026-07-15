@@ -10,12 +10,14 @@
         const discordSdk = new DiscordSDK("1424230362489426090");
 
         async function setupDiscordActivity() {
+            const debugEl = document.getElementById('debug');
             try {
+                debugEl.innerText = "Connecting to Discord Client...";
                 await discordSdk.ready();
-                console.log("Discord Activity Handshake Complete");
-                
+                debugEl.style.display = 'none';
                 document.getElementById('repuls-frame').style.display = 'block';
             } catch (error) {
+                debugEl.innerText = "Error: " + (error.message || error);
                 console.error("Discord SDK error:", error);
             }
         }
@@ -31,6 +33,12 @@
             overflow: hidden;
             background-color: #000;
         }
+        #debug {
+            color: #00FF00;
+            font-family: monospace;
+            padding: 20px;
+            font-size: 16px;
+        }
         iframe {
             width: 100%;
             height: 100%;
@@ -40,6 +48,7 @@
     </style>
 </head>
 <body>
+    <div id="debug">Initializing App...</div>
     <iframe id="repuls-frame" src="https://repuls.io/" allow="fullscreen; microphone"></iframe>
 </body>
 </html>
